@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VeridianMind — Chat</title>
+  <link rel="stylesheet" href="/style.css" />
+  
+  <!-- Header styles: small, self-contained; move to style.css if preferred -->
+  <style>
+    :root{--header-height:76px;--accent-1:#0f172a;--accent-2:#065f46;--muted:rgba(255,255,255,0.85)}
+    .site-header{background:linear-gradient(90deg,var(--accent-1) 0%,var(--accent-2) 100%);color:#fff;padding:12px 18px;box-shadow:0 6px 20px rgba(2,6,23,0.35);}
+    .site-header .container{max-width:1150px;margin:0 auto;display:flex;align-items:center;gap:18px}
+    .site-header .brand{display:flex;align-items:center;gap:12px}
+    .site-header .logo{font-weight:800;font-size:20px;letter-spacing:0.6px;background:linear-gradient(90deg,#9be15d,#00e3a7);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .site-header .tagline{font-size:13px;color:rgba(255,255,255,0.85);opacity:0.9}
+    .site-header nav{margin-left:12px;display:flex;gap:10px}
+    .site-header nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:14px}
+    .site-header nav a:hover,.site-header nav a.active{background:rgba(255,255,255,0.06)}
+    .site-header .actions{margin-left:auto;display:flex;align-items:center;gap:12px}
+    .site-header .search{padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);color:#fff;outline:none;width:200px}
+    .site-header .cta{background:rgba(255,255,255,0.12);color:#fff;border:none;padding:8px 12px;border-radius:10px;cursor:pointer}
+    .site-header .avatar{width:36px;height:36px;border-radius:50%;display:inline-grid;place-items:center;background:linear-gradient(180deg,#fff,#dbeefe);color:#063b2c;font-weight:700;border:none}
+    @media (max-width:780px){
+      .site-header .search{display:none}
+      .site-header nav{display:none}
+      .site-header .tagline{display:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- Site header: responsive, accessible -->
+  <header class="site-header" role="banner" aria-label="Primary">
+    <div class="container">
+      <div class="brand">
+        <div class="logo">VeridianMind</div>
+        <div class="tagline">AI chat for student insights</div>
+      </div>
+      <nav role="navigation" aria-label="Main navigation">
+        <a href="#" class="active">Chat</a>
+        <a href="#settings">Settings</a>
+      </nav>
+      <div class="actions">
+        <input type="search" id="headerSearch" class="search" placeholder="Search students or convos" aria-label="Search" />
+        <button class="cta" aria-label="New conversation">New</button>
+        <button class="avatar" aria-label="Account">VM</button>
+      </div>
+    </div>
+  </header>
+  <div class="app">
+    <aside class="sidebar">
+  <div class="brand">VeridianMind</div>
+      <div class="controls">
+        <!-- Model input removed: only persona is shown per design -->
+        <label>Persona
+          <div id="personaLabel" style="padding:6px 8px;border-radius:6px;background:rgba(255,255,255,0.02);color:var(--muted);font-size:0.95rem">VeridianMindBot</div>
+          <!-- keep the select element for compatibility but hide it from UI -->
+          <select id="persona" style="display:none"><option value="veridianmind">VeridianMindBot</option></select>
+        </label>
+        <label>Temperature
+          <input id="temperature" type="range" min="0" max="1" step="0.01" value="0.2" />
+        </label>
+        <div class="buttons">
+          <button id="clearConvs">Clear</button>
+          <button id="exportConvs">Export</button>
+        </div>
+      </div>
+      <div class="convos" id="convoList"></div>
+    </aside>
+
+    <main class="chat">
+  <!-- Student list removed: this app will be repurposed as a learning menu -->
+      <div class="messages" id="messages"></div>
+      <form id="composer" class="composer">
+        <textarea id="prompt" placeholder="Type a message..."></textarea>
+        <div class="composer-row">
+          <button type="submit" class="send">Send</button>
+        </div>
+      </form>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

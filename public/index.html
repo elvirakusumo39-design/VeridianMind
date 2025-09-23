@@ -43,10 +43,44 @@
       <div class="actions">
         <input type="search" id="headerSearch" class="search" placeholder="Search students or convos" aria-label="Search" />
         <button class="cta" aria-label="New conversation">New</button>
-        <button class="avatar" aria-label="Account">VM</button>
+        <button id="userAvatarBtn" class="avatar" aria-label="Account">VM</button>
       </div>
     </div>
   </header>
+  <!-- Onboarding: choose name, age and education before entering the app -->
+  <div id="onboarding" style="display:none">
+    <div class="onboard-card">
+      <h2>Welcome to VeridianMind</h2>
+      <p>Please enter your details before continuing.</p>
+      <label>Name
+        <input id="userName" type="text" placeholder="Your name" />
+      </label>
+      <label>Age
+        <input id="userAge" type="number" min="1" placeholder="e.g. 16" />
+      </label>
+      <label>Education Level
+        <select id="userEducation">
+          <option value="middle">Middle School</option>
+          <option value="high">High School</option>
+          <option value="undergrad">Undergraduate</option>
+          <option value="graduate">Graduate</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button id="enterApp" class="cta">Enter</button>
+      </div>
+    </div>
+    <!-- Subject selection (shown after entering bio) -->
+    <div id="subjectSelection" class="onboard-card" style="display:none">
+      <h2>What would you like to study?</h2>
+      <p>Select a subject to begin learning.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+        <button id="subMath" class="cta">Mathematics</button>
+        <button id="subEnglish" class="cta">English</button>
+      </div>
+    </div>
+  </div>
   <div class="app">
     <aside class="sidebar">
   <div class="brand">VeridianMind</div>

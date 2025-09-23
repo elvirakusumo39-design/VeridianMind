@@ -104,5 +104,70 @@
     const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download='conversations.json'; a.click(); URL.revokeObjectURL(url);
   });
 
-  loadPersonas(); loadConvs(); initModelInput();
+  // Onboarding: prompt for user details if not already saved
+  function updateAvatarLabel() {
+    const user = JSON.parse(localStorage.getItem('vm:user') || 'null');
+    const avatar = document.getElementById('userAvatarBtn');
+    if(avatar){
+      if(user && user.name){
+        // show initials or short name
+        const parts = user.name.split(' ');
+        const initials = parts.length>1 ? (parts[0][0]+parts[1][0]) : parts[0].slice(0,2);
+        avatar.textContent = initials.toUpperCase();
+        avatar.title = `${user.name} · Age ${user.age} · ${user.education}`;
+      } else {
+        avatar.textContent = 'VM';
+        avatar.title = 'Account';
+      }
+    }
+  }
+
+  function showOnboardingIfNeeded(){
+    const user = JSON.parse(localStorage.getItem('vm:user') || 'null');
+    const overlay = document.getElementById('onboarding');
+    if(!user && overlay){ overlay.style.display='grid'; }
+    else if(overlay){ overlay.style.display='none'; }
+    updateAvatarLabel();
+  }
+
+  // wire onboarding controls
+  const enterBtn = document.getElementById('enterApp');
+  if(enterBtn){
+    enterBtn.addEventListener('click', ()=>{
+      const name = document.getElementById('userName').value.trim();
+      const age = document.getElementById('userAge').value.trim();
+      const edu = document.getElementById('userEducation').value;
+      if(!name) return alert('Please enter your name');
+      const user = { name, age: age || null, education: edu };
+      localStorage.setItem('vm:user', JSON.stringify(user));
+      // show subject selection next
+      const bioCard = enterBtn.closest('.onboard-card');
+      if(bioCard) bioCard.style.display = 'none';
+      const subj = document.getElementById('subjectSelection');
+      if(subj) subj.style.display = 'block';
+    });
+  }
+
+  // Clicking avatar can re-open onboarding
+  const avatarBtn = document.getElementById('userAvatarBtn');
+  if(avatarBtn){ avatarBtn.addEventListener('click', ()=>{ const overlay = document.getElementById('onboarding'); if(overlay) overlay.style.display='grid'; }); }
+
+  // subject selection handlers
+  const subMath = document.getElementById('subMath');
+  const subEnglish = document.getElementById('subEnglish');
+  function finishOnboardingWithSubject(subject){
+    const user = JSON.parse(localStorage.getItem('vm:user') || 'null');
+    if(!user) return alert('Please enter your details first');
+    user.subject = subject;
+    localStorage.setItem('vm:user', JSON.stringify(user));
+    // close overlay
+    const overlay = document.getElementById('onboarding'); if(overlay) overlay.style.display='none';
+    updateAvatarLabel();
+    // show starter message in chat
+    addMsg(`Hi ${user.name}. You've selected ${subject}. Let's start with a short introduction to ${subject}.`, 'bot');
+  }
+  if(subMath) subMath.addEventListener('click', ()=> finishOnboardingWithSubject('Mathematics'));
+  if(subEnglish) subEnglish.addEventListener('click', ()=> finishOnboardingWithSubject('English'));
+
+  loadPersonas(); loadConvs(); initModelInput(); showOnboardingIfNeeded();
 })();

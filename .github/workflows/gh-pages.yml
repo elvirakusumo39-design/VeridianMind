@@ -4,13 +4,16 @@ on:
   push:
     branches: [ main ]
 
+# Request explicit permissions so the GITHUB_TOKEN can create the gh-pages branch
+permissions:
+  contents: write
+  pages: write
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
